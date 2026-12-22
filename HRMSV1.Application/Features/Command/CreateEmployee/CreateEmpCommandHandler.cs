@@ -25,7 +25,7 @@ namespace HRMSV1.Application.Features.Command.CreateEmployee
                 Designation = request.Designation,
                 EmployeeAge = request.EmployeeAge,
                 CreationDate = request.CreationDate,
-                ModificationDate = request.ModificationDate
+               // ModificationDate = request.ModificationDate
 
             };
             await _employee.AddEmployees(employee);
