@@ -10,6 +10,7 @@ namespace HRMSV1.Application.Interfaces
         public Task AddEmployees(Employees employee);
         public Task UpdateEmployees(Employees employee);
         public Task<List<Employees>> GetAllEmployees();
-        public Task DeleteById (int id);
+        public Task<Employees> GetEmployeeById(string id);
+        public Task<bool> DeleteById(string id);
     }
 }

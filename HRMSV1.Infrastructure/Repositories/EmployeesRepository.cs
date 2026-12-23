@@ -35,9 +35,17 @@ namespace HRMSV1.Infrastructure.Repositories
             }
         }
 
-        public Task UpdateEmployees(Employees employee)
+        public async Task UpdateEmployees(Employees employee)
         {
-            throw new NotImplementedException();
+            try
+            {
+                _context.Employees.Update(employee);
+                await _context.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
         }
 
         public async Task<List<Employees>> GetAllEmployees()
@@ -45,9 +53,38 @@ namespace HRMSV1.Infrastructure.Repositories
             return await _context.Employees.ToListAsync();
         }
 
-        public Task DeleteById(int id)
+        public async Task<Employees?> GetEmployeeById(string id)
         {
-            throw new NotImplementedException();
+            try
+            {
+                return await _context.Employees
+                    .FirstOrDefaultAsync(e => e.EmployeeId == id);
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
+            
+        }
+
+        public async Task<bool> DeleteById(string id)
+        {
+            try
+            {
+                var employee = await _context.Employees
+                    .FirstOrDefaultAsync(e => e.EmployeeId == id);
+                if (employee == null)
+                    return false;
+
+                _context.Employees.Remove(employee);
+                await _context.SaveChangesAsync();
+
+                return true;
+            }
+            catch (Exception ex)
+            {
+                throw;
+            }
         }
     }
 }

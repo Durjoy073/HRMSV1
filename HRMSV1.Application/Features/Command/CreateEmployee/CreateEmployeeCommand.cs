@@ -10,7 +10,7 @@ namespace HRMSV1.Application.Features.Command.CreateEmployee
         public string Designation { get; set; }
         public int EmployeeAge { get; set; }
         public DateTime CreationDate { get; set; } = DateTime.Now;
-        public DateTime? ModificationDate { get; set; }
+      //  public DateTime? ModificationDate { get; set; }
 
     }
 }
